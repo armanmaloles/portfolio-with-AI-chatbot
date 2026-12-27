@@ -25,6 +25,7 @@ import {
 } from 'lucide-react'
 import { navigation, personalInfo, projects, skillGroups } from './data/portfolio'
 import { PortalTransition } from './components/PortalTransition'
+import SEO from './components/SEO'
 import './App.css'
 
 const PAGE_VISIT_STORAGE_KEY = 'portfolio-page-visits'
@@ -633,23 +634,26 @@ function App() {
     return () => window.clearInterval(intervalId)
   }, [rateLimitUntil])
 
-  if (rateLimitUntil !== null) {
-    return <RateLimitScreen secondsRemaining={secondsRemaining} />
-  }
-
   return (
-    <PortalTransition>
-      <Navbar />
-      <main className="min-h-screen">
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Credentials />
-        <Contact />
-      </main>
-      <Footer />
-    </PortalTransition>
+    <>
+      <SEO />
+      {rateLimitUntil !== null ? (
+        <RateLimitScreen secondsRemaining={secondsRemaining} />
+      ) : (
+        <PortalTransition>
+          <Navbar />
+          <main className="min-h-screen">
+            <Hero />
+            <About />
+            <Skills />
+            <Projects />
+            <Credentials />
+            <Contact />
+          </main>
+          <Footer />
+        </PortalTransition>
+      )}
+    </>
   )
 }
 
