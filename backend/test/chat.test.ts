@@ -31,6 +31,9 @@ describe('POST /api/chat', () => {
     expect(response.body.reply).toBe('Mocked Gemini answer.')
     expect(generateContent).toHaveBeenCalledWith(expect.objectContaining({
       model: 'gemini-3.5-flash-lite',
+      config: expect.objectContaining({
+        systemInstruction: expect.stringContaining('https://github.com/armanmaloles'),
+      }),
     }))
   })
 

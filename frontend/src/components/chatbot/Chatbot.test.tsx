@@ -42,6 +42,22 @@ describe('Chatbot', () => {
     expect(await screen.findByText('It is a real-time messaging project.')).toBeInTheDocument()
   })
 
+  it('renders a duplicated Markdown URL as one clickable link', async () => {
+    const user = userEvent.setup()
+    mockedSendChatMessage.mockResolvedValue(
+      'You can find the GitHub profile here:\n[https://github.com/armanmaloles]\n(https://github.com/armanmaloles).',
+    )
+    render(<Chatbot />)
+    await user.click(screen.getByRole('button', { name: 'Open portfolio assistant' }))
+    await user.type(screen.getByLabelText('Message the assistant'), 'github')
+    await user.keyboard('{Enter}')
+
+    const links = await screen.findAllByRole('link')
+    expect(links).toHaveLength(1)
+    expect(links[0]).toHaveAttribute('href', 'https://github.com/armanmaloles')
+    expect(links[0]).toHaveTextContent('https://github.com/armanmaloles')
+  })
+
   it('shows API errors and clears the temporary conversation', async () => {
     const user = userEvent.setup()
     mockedSendChatMessage.mockRejectedValue(new Error('Assistant unavailable.'))

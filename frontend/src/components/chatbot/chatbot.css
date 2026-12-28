@@ -210,6 +210,16 @@
   overflow-wrap: anywhere;
 }
 
+.chat-message-assistant a {
+  color: #ff8a8a;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.chat-message-assistant a:hover {
+  color: #ffb3b3;
+}
+
 .chat-message-user {
   justify-content: flex-end;
 }
