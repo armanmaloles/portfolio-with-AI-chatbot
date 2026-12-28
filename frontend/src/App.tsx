@@ -25,6 +25,7 @@ import {
 } from 'lucide-react'
 import { navigation, personalInfo, projects, skillGroups } from './data/portfolio'
 import { PortalTransition } from './components/PortalTransition'
+import { Chatbot } from './components/chatbot/Chatbot'
 import SEO from './components/SEO'
 import './App.css'
 
@@ -350,11 +351,13 @@ function About() {
           </Reveal>
           <Reveal className="about-aside" delay={0.1}>
             <div className="about-facts">
+              <div><span>AGE</span><strong>{personalInfo.age}</strong></div>
               <div><span>BASED IN</span><strong><MapPin size={14} /> Malvar, Batangas, Philippines</strong></div>
               <div><span>DEGREE</span><strong>BS Information Technology</strong></div>
               <div><span>MAJOR</span><strong>Business Analytics</strong></div>
               <div><span>ACADEMIC YEARS</span><strong>2023 - 2027 | Expected graduation</strong></div>
               <div><span>FOCUS</span><strong>Full-Stack Web Development</strong></div>
+              <div><span>LOOKING FOR</span><strong>{personalInfo.seekingRoles.join(', ')}</strong></div>
             </div>
           </Reveal>
         </div>
@@ -651,6 +654,7 @@ function App() {
             <Contact />
           </main>
           <Footer />
+          <Chatbot />
         </PortalTransition>
       )}
     </>

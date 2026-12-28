@@ -13,6 +13,12 @@ export type Project = {
 export const personalInfo = {
   name: 'Arman Maloles',
   role: 'Full-Stack Web Developer',
+  age: 22,
+  seekingRoles: [
+    'Full-Stack Developer Intern',
+    'Backend Developer Intern',
+    'Software Developer Intern',
+  ],
   email: 'armanmaloles@gmail.com',
   phone: '09945737703',
   location: 'Malvar, Batangas, Philippines',
