@@ -20,7 +20,27 @@ export function createApp({ respond, chatRateLimit = 20 }: AppOptions = {}) {
   app.use(helmet())
   app.use(cors({ origin: env.FRONTEND_URL }))
   app.use(express.json({ limit: '16kb' }))
-  app.get('/api/health', (_request, response) => response.json({ success: true }))
+  app.use((request, response, next) => {
+    const startedAt = process.hrtime.bigint()
+    response.on('finish', () => {
+      const durationMs = Number(process.hrtime.bigint() - startedAt) / 1_000_000
+      console.log(JSON.stringify({
+        event: 'api_request',
+        method: request.method,
+        path: request.path,
+        status: response.statusCode,
+        durationMs: Math.round(durationMs * 100) / 100,
+      }))
+    })
+    next()
+  })
+  app.get('/api/health', (_request, response) => response.json({
+    success: true,
+    status: 'healthy',
+    service: 'portfolio-chatbot-api',
+    uptimeSeconds: Math.round(process.uptime()),
+    timestamp: new Date().toISOString(),
+  }))
   app.use('/api/chat', rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: chatRateLimit,

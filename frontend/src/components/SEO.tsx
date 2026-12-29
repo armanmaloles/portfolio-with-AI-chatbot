@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async'
+import { projects } from '../data/portfolio'
 
 const DEFAULT_TITLE = 'Arman Maloles | Full-Stack Web Developer'
 const DEFAULT_DESCRIPTION =
@@ -48,6 +49,51 @@ export default function SEO({
 }: SEOProps) {
   const canonicalUrl = toAbsoluteHttpUrl(url, 'url')
   const imageUrl = toAbsoluteHttpUrl(image, 'image')
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Arman Maloles',
+      url: canonicalUrl,
+      image: imageUrl,
+      jobTitle: 'Full-Stack Web Developer',
+      email: 'armanmaloles@gmail.com',
+      telephone: '+63 994 573 7703',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Malvar',
+        addressRegion: 'Batangas',
+        addressCountry: 'PH',
+      },
+      sameAs: ['https://github.com/armanmaloles'],
+      knowsAbout: [
+        'React',
+        'TypeScript',
+        'Express.js',
+        'Node.js',
+        'PostgreSQL',
+        'MongoDB',
+        'Docker',
+        'Playwright',
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Arman Maloles Portfolio Projects',
+      itemListElement: projects.map((project, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'CreativeWork',
+          name: project.name,
+          description: project.description,
+          keywords: project.technologies.join(', '),
+          ...(project.liveUrl && { url: project.liveUrl }),
+        },
+      })),
+    },
+  ]
 
   return (
     <Helmet>
@@ -66,6 +112,7 @@ export default function SEO({
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={imageUrl} />
       <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+      <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
     </Helmet>
   )
 }

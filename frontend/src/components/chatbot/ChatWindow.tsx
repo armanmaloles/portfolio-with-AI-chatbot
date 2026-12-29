@@ -10,12 +10,13 @@ type ChatWindowProps = {
   messages: ChatMessageType[]
   isLoading: boolean
   error: string | null
+  onRetry: () => void
   onClose: () => void
   onClear: () => void
   onSend: (message: string) => void
 }
 
-export function ChatWindow({ messages, isLoading, error, onClose, onClear, onSend }: ChatWindowProps) {
+export function ChatWindow({ messages, isLoading, error, onRetry, onClose, onClear, onSend }: ChatWindowProps) {
   const messageList = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -23,7 +24,12 @@ export function ChatWindow({ messages, isLoading, error, onClose, onClear, onSen
   }, [messages, isLoading])
 
   return (
-    <section className="portfolio-chat-window" aria-label="Portfolio assistant chat">
+    <section
+      className="portfolio-chat-window"
+      role="dialog"
+      aria-modal="false"
+      aria-label="Portfolio assistant chat"
+    >
       <header className="chat-header">
         <span className="chat-header-icon"><Bot size={19} /></span>
         <div className="chat-header-copy">
@@ -48,7 +54,12 @@ export function ChatWindow({ messages, isLoading, error, onClose, onClear, onSen
           </div>
         ) : messages.map((message) => <ChatMessage key={message.id} message={message} />)}
         {isLoading && <TypingIndicator />}
-        {error && <p className="chat-error" role="alert">{error}</p>}
+        {error && (
+          <div className="chat-error" role="alert">
+            <p>{error}</p>
+            <button type="button" onClick={onRetry} disabled={isLoading}>Try again</button>
+          </div>
+        )}
       </div>
 
       <ChatInput disabled={isLoading} onSend={onSend} />

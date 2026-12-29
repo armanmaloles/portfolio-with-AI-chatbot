@@ -2,7 +2,7 @@ const prompts = [
   'Tell me about yourself.',
   'What are your technical skills?',
   'What projects have you developed?',
-  'What technologies do you use for backend development?',
+  'How can I contact Arman?',
   'Are you currently looking for an internship?',
 ]
 

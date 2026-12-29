@@ -10,11 +10,13 @@ export class AppError extends Error {
 
 export const errorHandler: ErrorRequestHandler = (error, _request, response, _next) => {
   if (error instanceof AppError) {
+    console.warn(JSON.stringify({ event: 'api_error', status: error.status, message: error.message }))
     response.status(error.status).json({ success: false, error: error.message })
     return
   }
 
   if (error instanceof GeminiServiceError) {
+    console.error(JSON.stringify({ event: 'provider_error', status: error.retryable ? 503 : 502 }))
     response.status(error.retryable ? 503 : 502).json({
       success: false,
       error: error.message,

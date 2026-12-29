@@ -27,7 +27,10 @@ import { navigation, personalInfo, projects, skillGroups } from './data/portfoli
 import { PortalTransition } from './components/PortalTransition'
 import { Chatbot } from './components/chatbot/Chatbot'
 import SEO from './components/SEO'
-import './App.css'
+import './styles/hero.css'
+import './styles/sections.css'
+import './styles/responsive.css'
+import './styles/portal.css'
 
 const PAGE_VISIT_STORAGE_KEY = 'portfolio-page-visits'
 const PAGE_VISIT_WINDOW_MS = 3_000
@@ -559,8 +562,8 @@ function Contact() {
             <p className="contact-lead">Let&apos;s build something <span>meaningful.</span></p>
             <p>Have a project in mind or want to collaborate? I&apos;d love to hear what you&apos;re working on.</p>
             <div className="contact-methods">
-              <a href={`mailto:${personalInfo.email}`}><span className="contact-icon"><Mail size={16} /></span><span><small>EMAIL ME</small><b>{personalInfo.email}</b></span></a>
-              <a href={`tel:${personalInfo.phone}`}><span className="contact-icon"><Phone size={16} /></span><span><small>GIVE ME A CALL</small><b>{personalInfo.phone}</b></span></a>
+              <div><span className="contact-icon"><Mail size={16} /></span><span><small>EMAIL ME</small><b>{personalInfo.email}</b></span></div>
+              <a href={`tel:${personalInfo.phone}`}><span className="contact-icon"><Phone size={16} /></span><span><small>GIVE ME A CALL</small><b>{personalInfo.phoneDisplay}</b></span></a>
               <div><span className="contact-icon"><MapPin size={16} /></span><span><small>FIND ME IN</small><b>{personalInfo.location}</b></span></div>
               <a href={personalInfo.github} target="_blank" rel="noreferrer"><span className="contact-icon"><GitBranch size={16} /></span><span><small>FOLLOW MY WORK</small><b>github.com/armanmaloles</b></span></a>
             </div>
@@ -639,13 +642,14 @@ function App() {
 
   return (
     <>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <SEO />
       {rateLimitUntil !== null ? (
         <RateLimitScreen secondsRemaining={secondsRemaining} />
       ) : (
         <PortalTransition>
           <Navbar />
-          <main className="min-h-screen">
+          <main id="main-content" className="min-h-screen">
             <Hero />
             <About />
             <Skills />

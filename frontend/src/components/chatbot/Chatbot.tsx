@@ -13,6 +13,7 @@ export function Chatbot() {
           messages={chat.messages}
           isLoading={chat.isLoading}
           error={chat.error}
+          onRetry={chat.retryLastMessage}
           onClose={() => chat.setIsOpen(false)}
           onClear={chat.clearConversation}
           onSend={chat.sendMessage}

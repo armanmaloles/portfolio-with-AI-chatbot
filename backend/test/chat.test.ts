@@ -7,6 +7,18 @@ import { gemini } from '../src/config/gemini.js'
 afterEach(() => vi.restoreAllMocks())
 
 describe('POST /api/chat', () => {
+  it('reports detailed health status', async () => {
+    const response = await request(createApp())
+      .get('/api/health')
+
+    expect(response.status).toBe(200)
+    expect(response.body).toEqual(expect.objectContaining({
+      success: true,
+      status: 'healthy',
+      service: 'portfolio-chatbot-api',
+      timestamp: expect.any(String),
+    }))
+  })
   it('returns an assistant reply for valid input', async () => {
     const respond = vi.fn().mockResolvedValue('I build full-stack web applications.')
     const response = await request(createApp({ respond }))
@@ -32,7 +44,7 @@ describe('POST /api/chat', () => {
     expect(generateContent).toHaveBeenCalledWith(expect.objectContaining({
       model: 'gemini-3.5-flash-lite',
       config: expect.objectContaining({
-        systemInstruction: expect.stringContaining('https://github.com/armanmaloles'),
+        systemInstruction: expect.stringMatching(/Phone \/ mobile number: 0994 573 7703[\s\S]*https:\/\/github\.com\/armanmaloles/),
       }),
     }))
   })

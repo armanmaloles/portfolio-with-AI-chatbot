@@ -31,9 +31,26 @@
 }
 
 body {
-  min-width: 360px;
+  min-width: 320px;
   margin: 0;
   background: var(--bg);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 10001;
+  top: 12px;
+  left: 12px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: #fff;
+  color: #111;
+  transform: translateY(-150%);
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 body,

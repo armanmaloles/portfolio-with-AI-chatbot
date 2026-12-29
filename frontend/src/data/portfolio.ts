@@ -21,6 +21,7 @@ export const personalInfo = {
   ],
   email: 'armanmaloles@gmail.com',
   phone: '09945737703',
+  phoneDisplay: '0994 573 7703',
   location: 'Malvar, Batangas, Philippines',
   github: 'https://github.com/armanmaloles',
 }
